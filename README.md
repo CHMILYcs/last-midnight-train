@@ -115,7 +115,7 @@ last-midnight-train/
 ### 在线访问
 项目已部署至 GitHub Pages：
 
-> 🌐 **在线地址**：填写部署完成后的 URL
+> 🌐 **在线地址**：https://chmilycs.github.io/last-midnight-train/
 
 ## 七、致谢与说明
 
