@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>最后一班地铁 · 互动剧本</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- INLINE_DATA 兜底：file:// 协议下 fetch 会被同源策略拦截，这里先注入一份本地数据 -->
+  <script src="data/story.js"></script>
+</head>
+<body>
+  <!-- 开场封面 -->
+  <section id="cover" class="screen">
+    <div class="cover-inner">
+      <p class="cover-eyebrow">A NIGHT TRAIN STORY · 2026</p>
+      <h1 class="cover-title">最后一班地铁</h1>
+      <p class="cover-sub">一场只有你能选择的深夜</p>
+      <div class="cover-meta">
+        <span>互动剧本 / Interactive Fiction</span>
+        <span>·</span>
+        <span>预计 8 - 12 分钟</span>
+      </div>
+      <div class="cover-actions">
+        <button class="btn-primary" id="btn-start">开始这一夜</button>
+        <button class="btn-ghost" id="btn-open-archive-cover">查看结局图鉴</button>
+      </div>
+      <p class="cover-tip">建议：戴上耳机，关掉一半的灯。</p>
+    </div>
+  </section>
+
+  <!-- 主舞台 -->
+  <section id="stage" class="screen hidden">
+    <header class="stage-top">
+      <div class="stage-path" id="stage-path">START</div>
+      <div class="stage-tools">
+        <button class="tool-btn" id="btn-sound" aria-label="音效">
+          <span data-state="on">♪ 雨声</span>
+        </button>
+        <button class="tool-btn" id="btn-speed" aria-label="打字速度">
+          <span data-state="normal">⌨ 中速</span>
+        </button>
+        <button class="tool-btn" id="btn-archive" aria-label="结局图鉴">
+          <span>✦ 图鉴 <em id="archive-count">0/5</em></span>
+        </button>
+        <button class="tool-btn" id="btn-restart" aria-label="重新开始">↺ 重来</button>
+      </div>
+    </header>
+
+    <main class="stage-main">
+      <p class="scene-label" id="scene-label">　</p>
+      <article class="scene-text" id="scene-text"></article>
+      <div class="scene-choices" id="scene-choices"></div>
+    </main>
+
+    <footer class="stage-bottom">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <p class="progress-hint" id="progress-hint">每一次选择，都在改写这班车的终点。</p>
+    </footer>
+  </section>
+
+  <!-- 结局弹窗 -->
+  <div class="modal-mask" id="ending-mask" hidden>
+    <div class="modal-card ending-card">
+      <p class="ending-tag" id="ending-tag">·</p>
+      <h2 class="ending-name" id="ending-name">·</h2>
+      <p class="ending-desc" id="ending-desc">·</p>
+      <div class="ending-actions">
+        <button class="btn-primary" id="ending-restart">再来一次</button>
+        <button class="btn-ghost" id="ending-archive">看看图鉴</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 图鉴抽屉 -->
+  <aside class="drawer" id="archive-drawer" hidden>
+    <header class="drawer-head">
+      <h3>结局图鉴 <small id="archive-count-2">0/5</small></h3>
+      <button class="drawer-close" id="drawer-close" aria-label="关闭">×</button>
+    </header>
+    <ul class="archive-list" id="archive-list"></ul>
+    <p class="drawer-foot">解锁全部 4 个常规结局，第七节车厢的门，会自己打开。</p>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
